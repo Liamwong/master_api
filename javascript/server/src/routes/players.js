@@ -25,7 +25,7 @@ export async function postPlayer(req, res) {
     };
     for (const player of players.values()) {
       if (player.name === newPlayer.name && player.team === newPlayer.team){
-        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.writeHead(409, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify({ error: `player with name ${newPlayer.name} on team ${newPlayer.team} already exists` }));
         return;
       }
